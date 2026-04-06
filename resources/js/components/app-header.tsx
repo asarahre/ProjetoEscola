@@ -32,21 +32,11 @@ import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { cn, toUrl } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard } from '@/routes'
+import professor from '@/routes/professor'
 import type { BreadcrumbItem, NavItem } from '@/types';
 
-type Props = {
-    breadcrumbs?: BreadcrumbItem[];
-};
-
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
-
+ 
 const rightNavItems: NavItem[] = [
     {
         title: 'Repository',
@@ -62,12 +52,43 @@ const rightNavItems: NavItem[] = [
 
 const activeItemStyles =
     'text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100';
+    
+type Props = {
+    breadcrumbs?: BreadcrumbItem[];
+};
 
 export function AppHeader({ breadcrumbs = [] }: Props) {
-    const page = usePage();
-    const { auth } = page.props;
+ 
     const getInitials = useInitials();
     const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
+    const page = usePage();
+    const { auth } = page.props;
+
+type Props = {
+    breadcrumbs?: BreadcrumbItem[];
+};
+
+const mainNavItems: NavItem[] = [
+    {
+        title: 'Dashboard11',
+        href: dashboard(),
+        icon: LayoutGrid,
+    }, {
+        title: 'Dashboard2',
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    ...(auth.user?.role === 'professor'
+        ? [
+              {
+                  title: 'Professor',
+                  href: professor.aula(),
+                  icon: LayoutGrid,
+              },
+          ]
+        : []),
+];
+
 
     return (
         <>
@@ -135,6 +156,13 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     </div>
 
                     <Link
+                        href={dashboard()}
+                        prefetch
+                        className="flex items-center space-x-2"
+                    >
+                        <AppLogo />
+                    </Link>
+                     <Link
                         href={dashboard()}
                         prefetch
                         className="flex items-center space-x-2"

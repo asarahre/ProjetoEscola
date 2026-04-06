@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -15,14 +15,8 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
+import professor from '@/routes/professor'
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
 
 const footerNavItems: NavItem[] = [
     {
@@ -38,6 +32,30 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+      const page = usePage();
+    const { auth } = page.props;
+const mainNavItems: NavItem[] = [
+    {
+        title: 'Dashboard11',
+        href: dashboard(),
+        icon: LayoutGrid,
+    }, {
+        title: 'Dashboard2',
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    ...(auth.user?.role === 'professor'
+        ? [
+              {
+                  title: 'Professor',
+                  href: professor.aula(),
+                  icon: LayoutGrid,
+              },
+          ]
+        : []),
+];
+
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

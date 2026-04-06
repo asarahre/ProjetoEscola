@@ -31,4 +31,7 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
         ];
     }
+    public const ROLE_ALUNO = 'aluno';
+    public const ROLE_PROFESSOR = 'professor';
+    public const ROLE_COORDENADOR = 'coordenador';
 }

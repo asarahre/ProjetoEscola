@@ -22,3 +22,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
 });
+
+
+Route::middleware(['auth'])->group(function () {
+
+    Route::middleware(['role:professor'])->group(function () {
+        Route::get('/area-professor', fn() => 'Professor');
+    });
+
+    Route::middleware(['role:aluno'])->group(function () {
+        Route::get('/area-aluno', fn() => 'Aluno');
+    });
+
+    Route::middleware(['role:coordenador'])->group(function () {
+        Route::get('/area-coordenador', fn() => 'Coordenador');
+    });
+
+});
